@@ -1,0 +1,28 @@
+[project]
+name = "minio-builder"
+version = "0.1.0"
+description = "CLI and Python API to collect objects and build MinIO buckets from file or Postgres manifests."
+authors = [{name = "NDCL"}]
+requires-python = ">=3.12"
+readme = "README.md"
+license = {text = "MIT"}
+dependencies = [
+  "minio>=7.2.7",
+  "psycopg2-binary>=2.9.9",
+]
+
+[project.scripts]
+minio-builder = "minio_builder.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "pytest-mock>=3.12",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
